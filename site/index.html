@@ -1,20 +1,55 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
-<title>When will it arrive?</title><style>
-*{box-sizing:border-box}body{margin:0;color:#132e2c;background:radial-gradient(ellipse at top right,#d1e6d8,transparent 60%),#f6f4ea;min-height:100vh;font:16px/1.55 system-ui}main{width:min(960px,93%);margin:auto;padding:5vh 0}header{font:bold 12px monospace;letter-spacing:2px;border-bottom:1px solid #436962;padding-bottom:18px;color:#235853}h1{font:500 clamp(36px,6vw,66px)/1.08 Georgia;letter-spacing:-.04em;margin:36px 0 18px}h2{font:normal 28px Georgia}section,details{background:#fffef9;border:1px solid #d8dfd8;padding:clamp(14px,3vw,32px);border-radius:18px;margin:16px 0}input,button,select,textarea,.btn{font:inherit;padding:10px 14px;border:1px solid #b2c7bb;border-radius:10px;max-width:100%;color:inherit;background:white}input,select,textarea{width:100%}button,.btn{background:#11594d;color:white;border:none;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 0}button:hover,.btn:hover{background:#233b34}button:disabled{opacity:.45}label{font-size:14px;font-weight:600;display:block;margin:6px 0}small,footer{color:#526962}summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}output{display:block;font:36px Georgia;margin:22px 0}p{max-width:74ch}hr{border:none;border-top:1px solid #ccd8cc}footer{margin:32px 0;font-size:13px}canvas{max-width:100%;height:auto}a{color:#135949}
-</style><main><header>RIJWITH MAMIDI　 /　 FOOD DELIVERY</header><h1>When will it arrive?</h1>
-<p>Compare delivery scenarios using the original linear regression model. Example coordinates are editable and stay on your device.</p><section><form><div class=grid><label>Weather<select name="Weather"><option>Sunny</option><option>Fog</option><option>Sandstorms</option><option>Stormy</option><option>Windy</option></select></label><label>Traffic<select name="Traffic"><option>Medium</option><option>Low</option><option>Jam</option><option>High</option></select></label><label>Order<select name="Order"><option>Meal</option><option>Drinks</option><option>Snack</option><option>Buffet</option></select></label><label>Vehicle<select name="Vehicle"><option>motorcycle</option><option>scooter</option><option>electric_scooter</option><option>bicycle</option></select></label><label>Festival<select name="Festival"><option>No</option><option>Yes</option></select></label><label>Area<select name="Area"><option>Urban</option><option>Semi-Urban</option><option>Metropolitan</option></select></label><label>Rider age<input required type=number min="18" max="70" step="1" name="age" value="29"></label><label>Rider rating<input required type=number min="1" max="5" step="0.0001" name="rating" value="4.6"></label><label>Vehicle condition (0–3)<input required type=number min="0" max="3" step="1" name="condition" value="2"></label><label>Other deliveries<input required type=number min="0" max="4" step="1" name="others" value="1"></label><label>Restaurant latitude<input required type=number min="-90" max="90" step="0.0001" name="lat" value="17.44"></label><label>Restaurant longitude<input required type=number min="-180" max="180" step="0.0001" name="lon" value="78.39"></label><label>Destination latitude<input required type=number min="-90" max="90" step="0.0001" name="dest" value="17.46"></label><label>Destination longitude<input required type=number min="-180" max="180" step="0.0001" name="east" value="78.42"></label><label>Order time<input name=clock type=time required value="12:00"></label><label>Pickup delay (min)<input name=delay type=number min=0 max=120 value=10 required></label></div><button>Estimate time →</button></form><output aria-live=polite></output><small>Model estimate from order time. No live GPS, routing or traffic data.</small></section>
-<script>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dispatch · Delivery predictor</title><link rel=stylesheet href=style.css>
+<main><header><span>◩　Dispatch</span><small>FOOD DELIVERY　 /　 ML simulator</small></header>
+<section class=hero><div class=tag>Route planner　 /　 Hyderabad sample</div><h1>When will it arrive?</h1><p>Change the order conditions to see what affects delivery time.</p></section>
+<div class=split><form class=box><div class=row><h2>Order details</h2><button type=reset>Reset ↺</button></div><nav><button type=button>Quiet morning</button><button type=button>Lunch rush</button><button type=button>Stormy night</button></nav>
+<div class=grid><label>Order time<input name=clock type=time required value="12:00"></label><label>Pickup delay (min)<input name=delay type=number min=0 max=120 value=10 required></label><label>Weather<select name="Weather"><option>Sunny</option><option>Fog</option><option>Sandstorms</option><option>Stormy</option><option>Windy</option></select></label><label>Traffic<select name="Traffic"><option>Medium</option><option>Low</option><option>Jam</option><option>High</option></select></label><label>Order<select name="Order"><option>Meal</option><option>Drinks</option><option>Snack</option><option>Buffet</option></select></label><label>Vehicle<select name="Vehicle"><option>motorcycle</option><option>scooter</option><option>electric_scooter</option><option>bicycle</option></select></label><label>Festival<select name="Festival"><option>No</option><option>Yes</option></select></label><label>Area<select name="Area"><option>Urban</option><option>Semi-Urban</option><option>Metropolitan</option></select></label></div>
+<details><summary>Rider & pickup coordinates</summary><div class=grid><label>Rider age<input required type=number min="18" max="70" step="1" name="age" value="29"></label><label>Rider rating<input required type=number min="1" max="5" step="0.0001" name="rating" value="4.6"></label><label>Vehicle condition (0–3)<input required type=number min="0" max="3" step="1" name="condition" value="2"></label><label>Other deliveries<input required type=number min="0" max="4" step="1" name="others" value="1"></label><label>Restaurant latitude<input required type=number min="-90" max="90" step="0.0001" name="lat" value="17.44"></label><label>Restaurant longitude<input required type=number min="-180" max="180" step="0.0001" name="lon" value="78.39"></label><label>Destination latitude<input required type=number min="-90" max="90" step="0.0001" name="dest" value="17.46"></label><label>Destination longitude<input required type=number min="-180" max="180" step="0.0001" name="east" value="78.42"></label></div></details><button class=go>Estimate time →</button></form>
+<aside><section class=box aria-live=polite><div class=tag>Predicted duration</div><output></output><div id=arrival></div>
+<svg viewBox="0 0 360 150" role=img aria-label="Illustrative route from restaurant to customer"><defs><pattern id=blocks width="60" height="55" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="54" height="48" rx="5" fill="#33473f"/></pattern></defs><rect width="360" height="150" fill="url(#blocks)"/><path d="M-10 50L70 80L130 37L255 85L375 31" stroke="#497879" fill="none" stroke-width="18"/><path d="M39 104L122 104Q141 104 141 83V56Q141 37 160 37H248Q270 37 270 60V82H319" stroke="#ffa26c" fill="none" stroke-width="6"/><g stroke="#ff9354" stroke-width="5" fill="white"><circle cx="39" cy="104" r="9"/><circle cx="319" cy="82" r="9"/></g></svg>
+<div class=row><b id=distance></b><small>Straight line</small></div></section>
+<section class=note><h2>Traffic comparison</h2><div id=compare></div><small>Same order, different traffic levels. Estimates come from the fitted model and may be counterintuitive.</small></section></aside></div>
+<details><summary>About this estimate</summary><p>Linear regression uses 38 features including coordinates, local date, traffic and rider details. Distance is shown separately. The route is illustrative. No live traffic, GPS or road routing is used.</p></details>
+<footer>Rijwith Mamidi　 /　 Predictive analytics <a href="https://github.com/Rijwith/Food_Delivery_Predictor">View project ↗</a></footer></main><script>
+
 const weights=[0.3853167327353289, -7.147389624990556, 0.007740586056423596, -0.002754132884129916, 0.0006549698192307514, 0.0024071149780310773, -2.101329017295717, 3.1797588909834915, 0.12037137212494776, -0.0003347593663591978, 2.6867397195928788e-14, 0.0211621995329078, -0.0005400577426530759, -5.329070518200751e-15, 6.217248937900877e-15, -0.13144087849425715, 0.005974861821797902, 0.08810549691864114, -1.0412039068593693, -2.687311026158272, -2.710172564440342, -6.019322364180726, -2.5670270011401772, 1.7557742398604503, -5.828247460124695, -1.0047182679598572, -0.6378011325428771, -0.10150450246503885, 0.07262960549458132, 0.04340501345545533, 0.5522316037421169, 0.1908397559390156, -0.30840434223170976, 7.236121194039365, 17.55643482140902, -2.729750094472411, 10.32628901049854, -2.1106539858034195], intercept=42.555082901940786
 const form=document.querySelector('form')
-form.onsubmit=e=>{
- e.preventDefault()
- const d=Object.fromEntries(new FormData(form))
+
+function estimate(d){
  const [h,m]=d.clock.split(':').map(Number), pickup=h*60+m+Number(d.delay),now=new Date()
  const one=(field,options)=>options.split(' ').map(x=>Number(d[field]===x))
  const features=[d.age,d.rating,d.lat,d.lon,d.dest,d.east,d.condition,d.others,h,m,0,Math.floor(pickup/60)%24,pickup%60,0,now.getFullYear(),now.getMonth()+1,now.getDate(),...one('Weather','Fog NaN Sandstorms Stormy Sunny Windy'),...one('Traffic','Jam Low Medium NaN'),...one('Order','Drinks Meal Snack'),...one('Vehicle','electric_scooter motorcycle scooter'),...one('Festival','No Yes'),...one('Area','NaN Semi-Urban Urban')]
  const mins=Math.round(weights.reduce((n,w,i)=>n+w*Number(features[i]),intercept))
- document.querySelector('output').textContent=mins>Number(d.delay)?mins+' minutes':'Outside the model’s useful range'
+
+ return mins>Number(d.delay)?mins:null
 }
-form.requestSubmit()
-</script>
-</main></html>
+function render(){
+ if(!form.checkValidity()){
+ document.querySelector('output').textContent='Check inputs'
+ for(const id of ['arrival','distance','compare'])document.getElementById(id).replaceChildren()
+ return
+ }
+ const d=Object.fromEntries(new FormData(form)),mins=estimate(d)
+ const [h,m]=d.clock.split(':').map(Number),end=h*60+m+mins
+ document.querySelector('output').textContent=mins?mins+' min':'Out of range'
+ document.querySelector('#arrival').textContent=mins?'Arrival around '+[Math.floor(end/60)%24,end%60].map(v=>String(v).padStart(2,'0')).join(':')+(end>=1440?' next day':''):'Try a shorter pickup delay.'
+ const rad=Math.PI/180,sq=x=>Math.sin(x*rad/2)**2
+ const km=12742*Math.asin(Math.sqrt(Math.min(1,sq(d.lat-d.dest)+Math.cos(d.lat*rad)*Math.cos(d.dest*rad)*sq(d.lon-d.east))))
+ document.querySelector('#distance').textContent=km.toFixed(2)+' km'
+ const box=document.querySelector('#compare');box.replaceChildren()
+ for(const Traffic of ['Low','Medium','High','Jam']){
+ const v=estimate({...d,Traffic}),row=document.createElement('div')
+ row.className='bar';row.textContent=Traffic
+ const bar=document.createElement('progress');bar.max=70;bar.value=v||0
+ row.append(bar,v?v+' min':'—');box.append(row)
+ }
+}
+form.oninput=render
+form.onreset=()=>setTimeout(render)
+form.onsubmit=e=>{e.preventDefault();render();if(innerWidth<761)document.querySelector('aside').scrollIntoView()}
+form.addEventListener('invalid',e=>{if(e.target.closest('details'))e.target.closest('details').open=true},true)
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+ const values=[['08:30','Sunny','Low'],['13:15','Sunny','Jam'],['20:30','Stormy','High']][i]
+ ;['clock','Weather','Traffic'].forEach((k,j)=>form.elements[k].value=values[j]);render()
+})
+render()
+</script></html>
